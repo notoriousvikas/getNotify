@@ -2,8 +2,16 @@
 import { AppError } from "../../middleware/error.middleware.js";
 import crypto from "crypto"; 
 import { User } from "../../models/user.model.js"
+import nodemailer from "nodemailer";
 
-
+const transporter = nodemailer.createTransport({
+    host:process.env.EMAIL,
+    port:465,
+    auth:{
+       user:process.env.EMAIL,
+       pass: process.env.PASS
+    }
+})
 
 const generateOTP = () => {
     const otp = crypto.randomInt(100000, 1000000).toString();

@@ -39,6 +39,14 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ["owner", "admin", "member", "user"],
         default: "user"
+    },
+    authProvider:{
+        type:String,
+        enum:["local","google"],
+        default:local
+    },
+    googleId:{
+        type:String
     }
 
 },{

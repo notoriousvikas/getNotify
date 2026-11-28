@@ -83,7 +83,7 @@ emailWorker.on("failed", async (job, error) => {
     await addTodlq(job, error);
     await Notification.findByIdAndUpdate(
       job.data.notificationId,
-      { $set: { status: "failed" } },
+      { $set: { status: "failed"  } },
       { new: true, runValidators: true }
     );
   }
