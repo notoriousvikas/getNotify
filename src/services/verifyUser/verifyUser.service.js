@@ -5,8 +5,9 @@ import { User } from "../../models/user.model.js"
 import nodemailer from "nodemailer";
 
 const transporter = nodemailer.createTransport({
-    host:process.env.EMAIL,
-    port:465,
+    host: "smtp.gmail.com",
+    port:587,
+    secure:false,
     auth:{
        user:process.env.EMAIL,
        pass: process.env.PASS
@@ -38,6 +39,7 @@ const sendOtp = async (to, otp) => {
 }
 
 export const sendOtpToUser = async (userId) => {
+    const to = await User.findById(userId).select("email");
     if (!to) {
         throw new AppError("no to email is provided", 401)
     }

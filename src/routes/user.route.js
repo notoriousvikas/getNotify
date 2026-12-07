@@ -19,6 +19,6 @@ router.post("/login",rateLimiter(loginLimiter), validate(loginUserSchema), login
 router.post("/signout", signOut);
 router.post("/logout", signOut);
 router.get("/me", verifyAuth, getCurrentUserProfile);
-router.post("/send-otp",sendOtp);
+router.post("/send-otp",verifyAuth,sendOtp);
 router.post("/verifyUser",verifyAuth,verifyUserOtp)
 export default router;

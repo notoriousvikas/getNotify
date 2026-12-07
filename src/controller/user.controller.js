@@ -73,8 +73,8 @@ const sendOtp = catchAsync(async(req,res)=>{
 const verifyUserOtp = catchAsync(async(req,res)=>{
   const userId = req.user._id;
   const {otp} = req.body;
-  const verifyUser = await verifyUser(userId,otp);
-  if(verifyUser===false){
+  const verifyuser = await verifyUser(userId,otp);
+  if(verifyuser===false){
        return res.status(400).json({status:"failed"})
   }
 

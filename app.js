@@ -98,9 +98,7 @@ app.use("/api/v1/dashboard",DashboardRouter)
 
 // Handle unhandled routes (404)
 
-app.all("/{*splat}", (req, res, next) => {
-  next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));
-});
+
 // Global error handler
 app.use(errorHandler);
 
