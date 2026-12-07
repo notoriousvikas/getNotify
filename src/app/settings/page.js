@@ -11,6 +11,9 @@ import {
   MessageSquare,
   Mail,
   Zap,
+  ShieldCheck,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { Button, Badge, Card, EmptyState } from "../../components/ui";
@@ -43,6 +46,7 @@ export default function SettingsPage() {
     showToast,
     setIsAddProviderOpen,
     setAddProviderEditTarget,
+    setIsVerifyOtpOpen,
   } = useApp();
 
   const [activeTab, setActiveTab] = useState("general");
@@ -183,6 +187,40 @@ export default function SettingsPage() {
                   className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-xs text-neutral-400 font-mono cursor-not-allowed"
                 />
               </div>
+            </div>
+          </Card>
+
+          <Card className="p-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center space-x-2">
+                  <h3 className="text-sm font-semibold text-white">Account & Email Verification</h3>
+                  {user?.isEmailVerified ? (
+                    <Badge variant="success">Verified</Badge>
+                  ) : (
+                    <Badge variant="warning">Unverified</Badge>
+                  )}
+                </div>
+                <p className="text-xs text-neutral-400 mt-1">
+                  Verify your account email (<span className="font-mono text-neutral-300">{user?.email || "—"}</span>) via a 6-digit OTP.
+                </p>
+              </div>
+
+              {user?.isEmailVerified ? (
+                <div className="inline-flex items-center space-x-1.5 text-xs font-medium text-emerald-400">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>Email Verified</span>
+                </div>
+              ) : (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => setIsVerifyOtpOpen(true)}
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 mr-1.5" />
+                  <span>Verify Email (OTP)</span>
+                </Button>
+              )}
             </div>
           </Card>
         </div>

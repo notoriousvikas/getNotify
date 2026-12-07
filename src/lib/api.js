@@ -23,11 +23,13 @@ export const api = {
   health: () => req("/health"),
 
   auth: {
-    login:    (email, password) => req("/api/v1/users/login",    { method: "POST", body: JSON.stringify({ email, password }) }),
-    register: (name, email, password) => req("/api/v1/users/register", { method: "POST", body: JSON.stringify({ name, email, password }) }),
-    me:       () => req("/api/v1/users/me"),
-    signOut:  () => req("/api/v1/users/signout", { method: "POST" }),
-    logout:   () => req("/api/v1/users/logout",  { method: "POST" }),
+    login:     (email, password) => req("/api/v1/users/login",    { method: "POST", body: JSON.stringify({ email, password }) }),
+    register:  (name, email, password) => req("/api/v1/users/register", { method: "POST", body: JSON.stringify({ name, email, password }) }),
+    me:        () => req("/api/v1/users/me"),
+    sendOtp:   () => req("/api/v1/users/send-otp", { method: "POST" }),
+    verifyOtp: (otp) => req("/api/v1/users/verifyUser", { method: "POST", body: JSON.stringify({ otp }) }),
+    signOut:   () => req("/api/v1/users/signout", { method: "POST" }),
+    logout:    () => req("/api/v1/users/logout",  { method: "POST" }),
   },
 
   orgs: {

@@ -22,14 +22,15 @@ export default function LoginPage() {
     e.preventDefault();
     setSubmitting(true);
     try {
+      let res;
       if (mode === "login") {
-        await login(email, password);
+        res = await login(email, password);
         showToast("Welcome back!");
       } else {
-        await register(name, email, password);
-        showToast("Account created successfully!");
+        res = await register(name, email, password);
+        showToast("Account created! Please verify your email.");
       }
-      router.replace("/");
+      router.replace(res?.user?.isEmailVerified === false ? "/verify-otp" : "/");
     } catch (err) {
       showToast(err.message || "Authentication failed", "error");
     } finally {

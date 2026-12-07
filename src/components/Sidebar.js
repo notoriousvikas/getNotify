@@ -28,6 +28,8 @@ import {
   Search,
   BookOpen,
   Globe,
+  ShieldCheck,
+  ShieldAlert,
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { LogoIcon } from "./Logo";
@@ -46,6 +48,7 @@ export default function Sidebar() {
     activeProject,
     setActiveProject,
     setIsSearchOpen,
+    setIsVerifyOtpOpen,
   } = useApp();
 
   const [isOrgDropdownOpen, setIsOrgDropdownOpen] = useState(false);
@@ -84,7 +87,7 @@ export default function Sidebar() {
         { name: "API Keys", href: "/api-keys", icon: KeyRound },
         { name: "Webhooks", href: "/webhooks", icon: Webhook },
         { name: "Event Logs", href: "/logs", icon: ScrollText },
-        { name: "Analytics", href: "/analytics", icon: BarChart3 },
+        // { name: "Analytics", href: "/analytics", icon: BarChart3 },
         { name: "Usage & Limits", href: "/usage", icon: Gauge },
       ],
     },
@@ -298,9 +301,25 @@ export default function Sidebar() {
               {user?.name ? user.name.charAt(0).toUpperCase() : "U"}
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="text-xs font-medium text-neutral-200 truncate">
-                {user?.name || "User"}
-              </span>
+              <div className="flex items-center space-x-1">
+                <span className="text-xs font-medium text-neutral-200 truncate">
+                  {user?.name || "User"}
+                </span>
+                {user?.isEmailVerified ? (
+                  <ShieldCheck
+                    title="Email verified"
+                    className="w-3 h-3 text-emerald-400 shrink-0"
+                  />
+                ) : (
+                  <button
+                    onClick={() => setIsVerifyOtpOpen(true)}
+                    title="Verify email with OTP"
+                    className="text-amber-400 hover:text-amber-300 transition-colors shrink-0"
+                  >
+                    <ShieldAlert className="w-3 h-3" />
+                  </button>
+                )}
+              </div>
               <span className="text-[10px] text-neutral-400 truncate">
                 {user?.email || ""}
               </span>

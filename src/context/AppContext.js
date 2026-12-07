@@ -26,6 +26,7 @@ export function AppProvider({ children }) {
   const [isSendNotifOpen, setIsSendNotifOpen] = useState(false);
   const [isAddProviderOpen, setIsAddProviderOpen] = useState(false);
   const [addProviderEditTarget, setAddProviderEditTarget] = useState(null); // provider obj to edit, or null for add
+  const [isVerifyOtpOpen, setIsVerifyOtpOpen] = useState(false);
   const [isCodeModalOpen, setIsCodeModalOpen] = useState(false);
   const [isAskAnythingOpen, setIsAskAnythingOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -150,6 +151,37 @@ export function AppProvider({ children }) {
     setApiKeys([]);
     setProviders([]);
     setNotifications([]);
+  };
+
+  const refreshUser = useCallback(async () => {
+    try {
+      const res = await api.auth.me();
+      setUser(res.data);
+      return res.data;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const sendOtp = async () => {
+    const res = await api.auth.sendOtp();
+    showToast("OTP sent to your email address");
+    return res;
+  };
+
+  const verifyOtp = async (otp) => {
+    try {
+      const res = await api.auth.verifyOtp(otp);
+      setUser((prev) => (prev ? { ...prev, isEmailVerified: true } : prev));
+      await refreshUser();
+      showToast(res.message || "Email verified successfully");
+      return res;
+    } catch (err) {
+      if (err?.data?.status === "failed" && !err?.data?.message) {
+        err.message = "Invalid or expired OTP. Please try again.";
+      }
+      throw err;
+    }
   };
 
   /* Orgs */
@@ -286,7 +318,7 @@ export function AppProvider({ children }) {
   return (
     <AppContext.Provider value={{
       /* Auth */
-      user, authChecked, login, register, logout,
+      user, authChecked, login, register, logout, refreshUser, sendOtp, verifyOtp,
       /* Workspace */
       orgs, activeOrg, setActiveOrg: (org) => setActiveOrg(org),
       projects, activeProject, setActiveProject: (p) => setActiveProject(p),
@@ -301,6 +333,7 @@ export function AppProvider({ children }) {
       isSendNotifOpen, setIsSendNotifOpen,
       isAddProviderOpen, setIsAddProviderOpen,
       addProviderEditTarget, setAddProviderEditTarget,
+      isVerifyOtpOpen, setIsVerifyOtpOpen,
       isCodeModalOpen, setIsCodeModalOpen,
       isAskAnythingOpen, setIsAskAnythingOpen,
       isSearchOpen, setIsSearchOpen,
