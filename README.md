@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/getnotified.svg?color=blue)](https://www.npmjs.com/package/getnotified)
 [![npm downloads](https://img.shields.io/npm/dm/getnotified.svg)](https://www.npmjs.com/package/getnotified)
-[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](https://opensource.org/licenses/MIT)
+
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-green.svg)](https://nodejs.org/)
 
 **getNotify** is an open, multi-channel notification engine and transactional messaging backend for engineering teams. It unifies outbound delivery across **Twilio SMS**, **Resend**, **Custom SMTP** (Gmail, SendGrid, Amazon SES, Postfix), and **In-App recipient inboxes**, backed by Redis queueing, BullMQ workers, and automated cron scheduling.
