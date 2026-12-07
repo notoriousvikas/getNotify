@@ -303,15 +303,7 @@ export default function SendEmailModal() {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-[#1f1f24] flex justify-end space-x-2.5 shrink-0 bg-[#09090b]">
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => setIsSendNotifOpen(false)}
-          >
-            Cancel
-          </Button>
+        <div className="px-6 pt-4 pb-14 sm:pb-4 border-t border-[#1f1f24] flex items-center justify-start space-x-2.5 shrink-0 bg-[#09090b]">
           <Button
             type="submit"
             form="send-email-form"
@@ -322,6 +314,14 @@ export default function SendEmailModal() {
           >
             <Send className="w-3.5 h-3.5 mr-1.5" />
             <span>Send Message</span>
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => setIsSendNotifOpen(false)}
+          >
+            Cancel
           </Button>
         </div>
       </div>

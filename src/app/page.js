@@ -321,7 +321,7 @@ export default function InboxPage() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#1f1f24] flex justify-end">
+            <div className="pt-4 pb-12 sm:pb-0 border-t border-[#1f1f24] flex justify-start">
               <Button
                 variant="outline"
                 size="sm"
